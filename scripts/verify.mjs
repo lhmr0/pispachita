@@ -29,6 +29,7 @@ for (const m of html.matchAll(/(?:src|href)=["']((?:assets|css|js)\/[^"'?]+)/g))
 for (const list of Object.values(MEMORIES)) {
   for (const item of list) refs.add(item.src);
 }
+for (const ch of CHAPTERS) refs.add(`assets/photos/menu/${ch.id}.webp`);
 for (const rel of refs) {
   assert.ok(fs.existsSync(path.join(root, rel)), `Missing file: ${rel}`);
 }

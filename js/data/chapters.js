@@ -27,7 +27,7 @@
       buttonId: 'btnValentine',
       cardClass: 'card-valentine',
       emoji: '💝',
-      titleHtml: 'Día de<br>San Valentín',
+      titleHtml: 'Día de <br>San Valentín',
       date: '14 de febrero',
     },
     {
@@ -35,7 +35,7 @@
       buttonId: 'btnWomens',
       cardClass: 'card-womens',
       emoji: '💜',
-      titleHtml: 'Día de<br>la Mujer',
+      titleHtml: 'Día de <br>la Mujer',
       date: '8 de marzo',
     },
     {
@@ -43,7 +43,7 @@
       buttonId: 'btnTarapoto',
       cardClass: 'card-tarapoto',
       emoji: '🌴',
-      titleHtml: 'Viaje a<br>Tarapoto',
+      titleHtml: 'Viaje a <br>Tarapoto',
       date: 'Aventura en la selva',
     },
     {
@@ -51,7 +51,7 @@
       buttonId: 'btnStudy',
       cardClass: 'card-study',
       emoji: '📚',
-      titleHtml: 'Pispachita<br>estudiosa',
+      titleHtml: 'Pispachita <br>estudiosa',
       date: 'Maestría en San Marcos',
     },
     {
@@ -59,7 +59,7 @@
       buttonId: 'btnHuayhuash',
       cardClass: 'card-huayhuash',
       emoji: '🏔️',
-      titleHtml: 'Paseo en<br>Huayhuash',
+      titleHtml: 'Paseo en <br>Huayhuash',
       date: 'La laguna y el nevado',
     },
     {
@@ -67,7 +67,7 @@
       buttonId: 'btnLawyer',
       cardClass: 'card-lawyer',
       emoji: '⚖️',
-      titleHtml: 'Mi abogada<br>favorita',
+      titleHtml: 'Mi abogada <br>favorita',
       date: 'Sustentación & Título',
     },
     {
@@ -75,7 +75,7 @@
       buttonId: 'btnPapa',
       cardClass: 'card-papa',
       emoji: '🕊️',
-      titleHtml: 'Visita del Papa<br>León XIV',
+      titleHtml: 'Visita del Papa <br>León XIV',
       date: 'Misa en Pampas de Pimentel',
     },
     {
@@ -83,7 +83,7 @@
       buttonId: 'btnChristmas',
       cardClass: 'card-christmas',
       emoji: '🎄',
-      titleHtml: 'Feliz<br>Navidad',
+      titleHtml: 'Feliz <br>Navidad',
       date: 'Nuestra Nochebuena',
     },
     {
@@ -91,7 +91,7 @@
       buttonId: 'btnFinale',
       cardClass: 'card-finale',
       emoji: '✨',
-      titleHtml: 'Y lo que<br>viene…',
+      titleHtml: 'Y lo que <br>viene…',
       date: 'Nuestro siguiente capítulo',
     },
   ];

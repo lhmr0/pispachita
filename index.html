@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261224-2" />
+  <link rel="stylesheet" href="css/style.css?v=20261224-3" />
 </head>
 <body>
 
@@ -30,34 +30,30 @@
   <!-- ===== INTRO GATE: first tap opens the gift and starts the song ===== -->
   <section class="intro-gate" id="introGate" aria-label="Bienvenida">
     <p class="intro-eyebrow">Hecho con mucho amor</p>
-    <p class="intro-title">Para mi<br><em>pispachita.</em></p>
+    <p class="intro-title selector-title">Para mi <br><em>pispachita.</em></p>
     <button class="intro-enter" id="introEnter" type="button">Toca para entrar 💕</button>
     <p class="intro-hint">Sube el volumen ♪</p>
+    <div class="intro-hill" aria-hidden="true">
+      <div class="intro-couple">
+        <div class="monkey-body" data-char="monkey"></div>
+        <span class="intro-heart">❤</span>
+        <div class="princess" data-char="princess"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ===== SELECTOR SCREEN ===== -->
   <section class="selector-screen" id="selectorScreen" inert>
     <div class="selector-topline">
-      <span>♡ Un lugar para nosotros</span>
+      <span class="selector-place">♡ Un lugar para nosotros</span>
       <span class="selector-progress" id="selectorProgress">0 / 9 capítulos</span>
       <span>Desde el 23 · 11 · 2024</span>
     </div>
-    <div class="sel-shooting-star ss1" aria-hidden="true"></div>
-    <div class="sel-shooting-star ss2" aria-hidden="true"></div>
-    <span class="sel-float f1" aria-hidden="true">🌽</span>
-    <span class="sel-float f2" aria-hidden="true">✨</span>
-    <span class="sel-float f3" aria-hidden="true">💖</span>
-    <span class="sel-float f4" aria-hidden="true">🌸</span>
-    <span class="sel-float f5" aria-hidden="true">🌽</span>
-    <span class="sel-float f6" aria-hidden="true">💫</span>
-    <span class="sel-float f7" aria-hidden="true">💕</span>
-    <span class="sel-float f8" aria-hidden="true">🍿</span>
-    <span class="sel-float f9" aria-hidden="true">✨</span>
 
     <div class="selector-layout">
       <div class="selector-main">
         <p class="selector-eyebrow">Nuestra historia, en pequeños capítulos</p>
-        <h1 class="selector-title">Para mi<br><em>pispachita.</em></h1>
+        <h1 class="selector-title">Para mi <br><em>pispachita.</em></h1>
         <p class="selector-subtitle">Hay momentos que merecen quedarse para siempre.<br>Elige uno y volvamos a vivirlo.</p>
 
         <div class="selector-days-badge">
@@ -247,7 +243,7 @@
       </header>
       <div class="huay-couple" aria-label="El monito y la princesa paseando juntos">
         <div class="huay-monkey"><div class="huay-backpack"></div><div class="monkey-body" data-char="monkey"></div></div>
-        <div class="huay-princess"><div class="princess" data-char="princess"></div><div class="huay-scarf"></div></div>
+        <div class="huay-princess"><div class="princess" data-char="princess"></div></div>
       </div>
       <p class="huay-caption" id="huayCaption" role="status" aria-atomic="true">Vamos despacito, mi pispachita.</p>
       <button class="chapter-next-btn" id="huayMemoriesBtn" type="button">Ver nuestros recuerdos <span aria-hidden="true">→</span></button>
@@ -1198,9 +1194,9 @@
     <div class="m-tail"></div>
   </template>
 
-  <script defer src="js/data/chapters.js?v=20261224-2"></script>
-  <script defer src="js/core/gallery.js?v=20261224-2"></script>
-  <script defer src="js/core/scene.js?v=20261224-2"></script>
-  <script defer src="js/main.js?v=20261224-2"></script>
+  <script defer src="js/data/chapters.js?v=20261224-3"></script>
+  <script defer src="js/core/gallery.js?v=20261224-3"></script>
+  <script defer src="js/core/scene.js?v=20261224-3"></script>
+  <script defer src="js/main.js?v=20261224-3"></script>
 </body>
 </html>

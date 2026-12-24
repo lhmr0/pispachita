@@ -84,7 +84,7 @@ if (selectorCardsEl) {
     (ch) => `
       <button class="selector-card ${ch.cardClass}" id="${ch.buttonId}" type="button" data-chapter="${ch.id}">
         <div class="selector-card-inner">
-          <div class="selector-card-emoji" aria-hidden="true">${ch.emoji}</div>
+          <img class="selector-card-img" src="assets/photos/menu/${ch.id}.webp" alt="" width="480" height="360" />
           <div class="selector-card-title">${ch.titleHtml}</div>
           <div class="selector-card-date">${ch.date}</div>
         </div>
@@ -114,6 +114,7 @@ if (selectorCardsEl) {
   badge.className = 'selector-card-today-badge';
   badge.textContent = '¡Hoy! 🎉';
   btn.appendChild(badge);
+  selectorCardsEl.prepend(btn); // lo de hoy va primero
 })();
 
 /* ===== BACKGROUND MUSIC ===== */
@@ -144,7 +145,7 @@ const setReadingAudio = (function initMusic() {
     gate.classList.add('leaving');
     selectorScreen.inert = false;
     setTimeout(() => gate.remove(), 700);
-    document.getElementById('btnValentine')?.focus({ preventScroll: true });
+    selectorCardsEl.firstElementChild?.focus({ preventScroll: true });
   });
 
   // Duck smoothly when a reading/memories view is open. ponytail: iOS ignores volume, so no ducking there.
@@ -1245,7 +1246,19 @@ function resetChristmasScene() {
 function showChristmasMemories() {
   xmasTL.clear();
   setChapterMemories(sceneChristmas, true, setReadingAudio);
+  // Las fotos pasan solas; se detienen al llegar a la última o si ella toca la galería.
+  if (reducedMotion.matches) return;
+  let i = 0;
+  xmasTL.every(() => {
+    galleries.christmas.go(++i);
+    if (i >= MEMORIES.christmas.length - 1) xmasTL.clear();
+  }, 4500);
 }
+['pointerdown', 'keydown'].forEach((type) =>
+  sceneChristmas.querySelector('.chapter-details').addEventListener(type, () => {
+    if (sceneChristmas.classList.contains('showing-memories')) xmasTL.clear();
+  }),
+);
 
 function startChristmasScene() {
   resetChristmasScene();
@@ -1263,7 +1276,7 @@ function startChristmasScene() {
     sceneChristmas.classList.add('midnight');
     xmasCaption.textContent = '¡Feliz Navidad! Otro monito para ti. ♡';
   }, 12500);
-  xmasTL.after(showChristmasMemories, 21000);
+  xmasTL.after(showChristmasMemories, 16500);
 }
 document.getElementById('xmasMemoriesBtn').addEventListener('click', showChristmasMemories);
 
