@@ -15,10 +15,11 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'js/data/chapters.js'), 'utf8
 const { CHAPTERS, MEMORIES, calcDays, nextSpecialDate } = sandbox.Pacu;
 
 // 1. Date & data invariants
-assert.equal(CHAPTERS.length, 8, 'Expected 8 chapters');
+assert.equal(CHAPTERS.length, 9, 'Expected 9 chapters');
 assert.ok(calcDays(new Date(2026, 10, 23)) >= 730, 'Days since Nov 23, 2024 should be >= 730');
 const nextAfterAnni = nextSpecialDate(new Date(2026, 10, 24));
-assert.equal(nextAfterAnni.name, 'San Valentín');
+assert.equal(nextAfterAnni.name, 'Navidad');
+assert.equal(nextSpecialDate(new Date(2026, 11, 26)).name, 'San Valentín');
 assert.ok(nextAfterAnni.days > 0);
 
 // 2. Every referenced asset and local module exists, and no ES module script tags block file:// opening

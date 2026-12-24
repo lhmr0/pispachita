@@ -184,14 +184,16 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .selector-card-title { grid-column: 1 / -1; text-align: left; color: var(--cream); font: 400 14px/1.35 'Lora', serif; }
 .selector-card-date { grid-column: 1 / -1; color: #e5b8ab; font: 12px/1.4 'Lora', serif; }
 
-.selector-card:is(.card-papa, .card-finale) { grid-column: 1 / -1; }
-.selector-card:is(.card-papa, .card-finale) .selector-card-inner {
-  min-height: 76px; grid-template-columns: 32px 1fr auto; align-items: center;
+@media (max-width: 700px) {
+  .selector-card.card-finale { grid-column: 1 / -1; }
+  .selector-card.card-finale .selector-card-inner {
+    min-height: 76px; grid-template-columns: 32px 1fr auto; align-items: center;
+  }
+  .selector-card.card-finale .selector-card-emoji { grid-column: 1; grid-row: 1 / 3; }
+  .selector-card.card-finale .selector-card-title { grid-column: 2; }
+  .selector-card.card-finale .selector-card-date { grid-column: 2; }
+  .selector-card.card-finale .selector-card-inner::after { grid-column: 3; grid-row: 1 / 3; }
 }
-.selector-card:is(.card-papa, .card-finale) .selector-card-emoji { grid-column: 1; grid-row: 1 / 3; }
-.selector-card:is(.card-papa, .card-finale) .selector-card-title { grid-column: 2; }
-.selector-card:is(.card-papa, .card-finale) .selector-card-date { grid-column: 2; }
-.selector-card:is(.card-papa, .card-finale) .selector-card-inner::after { grid-column: 3; grid-row: 1 / 3; }
 .selector-card.card-finale .selector-card-inner { border-style: dashed; }
 
 .selector-card.visited::after {
@@ -377,7 +379,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .monkey-speech, .womens-monkey-speech, .lawyer-monkey-speech, .lawyer-speech, .pilgrim-speech, .papa-speech, .study-monkey-love, .tarapoto-dialogue {
   font-family: 'Lora', serif; font-weight: 600; font-size: 13.5px; line-height: 1.5; letter-spacing: .1px;
   background: rgba(255, 248, 236, .96); color: #471c2d; border: 1.5px solid rgba(215, 183, 130, .78); border-radius: 16px;
-  box-shadow: 0 10px 26px rgba(10, 16, 28, .28); text-shadow: none; text-align: center;
+  box-shadow: 0 10px 26px rgba(10, 16, 28, .28); text-shadow: none; text-align: center; text-wrap: balance;
 }
 
 /* ===== SHARED CHARACTER MODELS (Princess & Monkey) ===== */
@@ -717,7 +719,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .monkey-container.celebrating .m-arm.r { animation: armCheerR .65s ease-in-out infinite; }
 @keyframes monkeyCelebrate { 0%,100%{transform:translateY(0)} 25%{transform:translateY(-12px)} 75%{transform:translateY(-8px)} }
 
-.monkey-heart { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; z-index: 8; animation: heartFloat 1s ease-in-out infinite; }
+.monkey-heart { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; z-index: 8; animation: heartFloat 1s ease-in-out infinite; }
 @keyframes heartFloat { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
 .monkey-speech {
   position: absolute; top: -88px; left: 50%; transform: translateX(-50%) translateY(8px);
@@ -726,7 +728,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 }
 .monkey-speech.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .flying-heart-delivery { position: absolute; font-size: 2.5rem; z-index: 20; opacity: 0; pointer-events: none; }
-.princess-received-heart { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 1.8rem; opacity: 0; z-index: 10; }
+.princess-received-heart { position: absolute; top: -60px; left: 50%; transform: translateX(-50%); font-size: 1.8rem; opacity: 0; z-index: 10; }
 .princess-received-heart.show { opacity: 1; animation: heartFloat 1s ease-in-out infinite; }
 .delivery-explosion { position: absolute; top: 38%; left: 50%; transform: translate(-50%,-50%); z-index: 20; pointer-events: none; opacity: 0; }
 .delivery-explosion.boom { opacity: 1; }
@@ -857,6 +859,11 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   background: radial-gradient(ellipse, rgba(200,110,255,.32), transparent 72%);
   pointer-events: none; z-index: 4;
 }
+.womens-stars {
+  position: absolute; inset: 0 0 35%; pointer-events: none; opacity: .7; background-size: 260px 220px;
+  background-image: radial-gradient(circle at 30px 40px, #fff 0 1.2px, transparent 2px), radial-gradient(circle at 130px 96px, #f6c4ff 0 1.6px, transparent 2.4px), radial-gradient(circle at 214px 28px, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 78px 172px, #ffe9b8 0 1.2px, transparent 2px), radial-gradient(circle at 196px 188px, #fff 0 1.2px, transparent 2px);
+}
+.womens-city { position: absolute; left: 0; bottom: 0; width: 100%; height: 30%; pointer-events: none; }
 .heroine-container { position: absolute; z-index: 5; opacity: 0; top: 35%; left: -200px; filter: drop-shadow(0 0 18px rgba(200,80,255,.75)); }
 .heroine-container.show { opacity: 1; }
 .heroine-cape-wrap {
@@ -904,7 +911,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .womens-monkey .m-arm.l { transform: rotate(-45deg) translateY(-4px) !important; }
 .womens-monkey .m-arm.r { transform: rotate(45deg) translateY(-4px) !important; }
 .womens-monkey-speech {
-  position: absolute; bottom: 100%; right: 0; min-width: 140px; max-width: 200px; padding: 8px 12px;
+  position: absolute; bottom: calc(100% + 12px); right: 0; min-width: 140px; max-width: 200px; padding: 8px 12px;
   transform: scaleX(-1); opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 30;
 }
 .womens-monkey-speech.show { opacity: 1; }
@@ -948,6 +955,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   background-image: linear-gradient(rgba(255,230,140,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(120,210,255,.12) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+.study-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; border-top: 8px solid #4c2e28; background: repeating-linear-gradient(90deg, #0000 0 118px, #1c101455 118px 120px), linear-gradient(#4a2f2e, #2a1b20); }
+.study-shelf { position: absolute; left: 9%; top: 18%; width: clamp(130px, 17vw, 220px); }
 .study-window {
   position: absolute; right: 9%; top: 10%;
   width: clamp(120px, 18vw, 190px); height: clamp(96px, 14vw, 150px);
@@ -975,11 +984,11 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 @keyframes studyTitleIn { to { opacity: 1; transform: translate(-50%, 0); } }
 
 .study-desk-zone { position: absolute; left: 50%; bottom: 13%; width: min(92vw, 760px); height: clamp(270px, 50vh, 430px); transform: translateX(-50%); }
-.study-lamp { position: absolute; right: 18%; bottom: 122px; width: 76px; height: 120px; z-index: 5; filter: drop-shadow(0 0 16px rgba(255,216,100,.6)); }
+.study-lamp { position: absolute; right: 18%; bottom: 168px; width: 76px; height: 120px; background: linear-gradient(#8f6f3b, #8f6f3b) 50% 100% / 44px 7px no-repeat; transform-origin: 50% 100%; z-index: 5; filter: drop-shadow(0 0 16px rgba(255,216,100,.6)); }
 .study-lamp::before { content: ''; position: absolute; left: 30px; bottom: 0; width: 10px; height: 76px; background: #8f6f3b; }
 .study-lamp::after { content: ''; position: absolute; left: 0; top: 4px; width: 72px; height: 38px; background: #ffd761; clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
 .study-lamp-beam {
-  position: absolute; right: calc(18% - 28px); bottom: 122px; width: 132px; height: 82px; z-index: 4; pointer-events: none;
+  position: absolute; right: calc(18% - 28px); bottom: 168px; width: 132px; height: 82px; z-index: 4; pointer-events: none;
   clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
   background: linear-gradient(180deg, rgba(255,222,120,.34) 0%, rgba(255,222,120,.12) 60%, transparent 100%);
 }
@@ -1020,13 +1029,13 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .study-monkey.show { opacity: 1; }
 .study-monkey.walking { animation: studyMonkeyEnter 4.6s steps(18,end) forwards; }
 @keyframes studyMonkeyEnter {
-  0%{left:-200px;bottom:18px;transform:scale(1.24) translateY(0)}
-  40%{left:4%;bottom:18px;transform:scale(1.24) translateY(-8px)}
-  75%{left:calc(50% - 245px);bottom:36px;transform:scale(1.24) translateY(0)}
-  100%{left:calc(50% - 215px);bottom:48px;transform:scale(1.24) translateY(-2px)}
+  0%{left:-200px;bottom:-12px;transform:scale(1.24) translateY(0)}
+  40%{left:4%;bottom:-12px;transform:scale(1.24) translateY(-8px)}
+  75%{left:calc(50% - 245px);bottom:-12px;transform:scale(1.24) translateY(0)}
+  100%{left:calc(50% - 215px);bottom:-12px;transform:scale(1.24) translateY(-2px)}
 }
 .study-monkey.walking .monkey-body { animation: monkeyBounce .35s ease-in-out infinite; }
-.study-monkey.kissing { left: calc(50% - 215px); bottom: 48px; animation: studyKissLean 1s steps(3,end) forwards; }
+.study-monkey.kissing { left: calc(50% - 215px); bottom: -12px; animation: studyKissLean 1s steps(3,end) forwards; }
 @keyframes studyKissLean { to { transform: scale(1.24) translateX(26px) rotate(5deg); } }
 .study-monkey-love { position: absolute; left: 50%; top: -46px; transform: translateX(-50%) translateY(12px); min-width: 80px; padding: 6px 12px; opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .35s ease; z-index: 18; }
 .study-monkey-love.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -1070,7 +1079,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 @keyframes cloudFloat1 { 0%{transform:translateX(-200px)} 100%{transform:translateX(calc(100vw + 200px))} }
 .scene-tarapoto.phase-rain .sky-cloud { background: rgba(80,90,100,.7); }
 
-.tarapoto-mountains { position: absolute; bottom: 26%; left: 0; right: 0; height: 48%; z-index: 1; pointer-events: none; transition: filter 2s ease; }
+.tarapoto-mountains { position: absolute; bottom: 21%; left: 0; right: 0; height: 48%; z-index: 1; pointer-events: none; transition: filter 2s ease; }
 .mountains-svg { width: 100%; height: 100%; display: block; }
 .scene-tarapoto.phase-rain .tarapoto-mountains { filter: brightness(.58) saturate(.5); }
 
@@ -1188,11 +1197,11 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 @keyframes huayCloudDrift { from{transform:translateX(-18px)} to{transform:translateX(28px)} }
 .huay-water-lines { animation: huayWaterShimmer 5s ease-in-out infinite alternate; }
 @keyframes huayWaterShimmer { from{opacity:.35;transform:translateX(-6px)} to{opacity:.65;transform:translateX(6px)} }
-.huay-peaks { transform-box: fill-box; transform-origin: 50% 60%; transition: transform 3s ease; }
-.at-snow .huay-peaks { transform: scale(1.12); }
+.huay-peaks { --drop: 19%; transform-box: fill-box; transform-origin: 50% 60%; transform: translateY(var(--drop)); transition: transform 3s ease; }
+.at-snow .huay-peaks { transform: translateY(var(--drop)) scale(1.08); }
 .huay-header { position: absolute; top: max(62px, 6.5svh); left: 20px; right: 20px; text-align: center; color: #183d47; }
 .huay-header p { font: 600 11px/1.6 'Lora', serif; letter-spacing: 2.8px; color: #244f5c; margin-bottom: 10px; }
-.huay-header h2 { font: 600 clamp(34px, 5vw, 64px)/1.15 'Lora', serif; margin-bottom: 10px; text-shadow: 0 2px 14px rgba(235, 246, 250, .65); }
+.huay-header h2 { font: 600 clamp(34px, 4.4vw, 54px)/1.15 'Lora', serif; margin-bottom: 10px; text-shadow: 0 2px 14px rgba(235, 246, 250, .65); }
 .huay-header span { font: italic 15.5px/1.6 'Lora', serif; text-shadow: 0 1px 12px rgba(235, 246, 250, .88); }
 .huay-couple { position: absolute; bottom: 18%; left: calc(50% - 105px); display: flex; align-items: flex-end; gap: 5px; filter: drop-shadow(0 12px 5px #333c3640); transition: bottom 2s ease; }
 .walking .huay-couple { animation: huay-walk-in 7s ease-out both; }
@@ -1253,10 +1262,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .scene-lawyer .lawyer-header { width: calc(100% - 32px); grid-row: 1; margin: 0 auto; padding-bottom: 18px; }
 .scene-papa .papa-header { position: absolute; top: max(70px, 10svh); left: 16px; right: 16px; }
 .lawyer-badge-tag, .papa-badge-tag {
-  display: inline-block; border: 1px solid rgba(215, 183, 130, .5); color: #fae6be;
-  background: rgba(18, 28, 42, .62); backdrop-filter: blur(6px);
-  font: 600 10.5px/1.4 'Lora', serif; letter-spacing: 1.2px; text-transform: uppercase;
-  padding: 7px 18px; border-radius: 30px; margin-bottom: 10px;
+  display: block; color: #fae6be; margin-bottom: 8px;
+  font: 600 11px/1.6 'Lora', serif; letter-spacing: 2px; text-transform: uppercase;
 }
 .lawyer-title, .papa-title {
   font: 700 clamp(38px, 5.5vw, 74px)/1.1 'Dancing Script', cursive;
@@ -1307,7 +1314,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .lawyer-confetti-wrap { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
 .lawyer-confetti-piece { position: absolute; opacity: 0; animation: confettiFall 2.8s linear infinite; }
 .lawyer-seal {
-  position: absolute; top: 30%; left: calc(50vw - 99px); width: 58px; height: 58px; border-radius: 50%;
+  position: absolute; top: calc(30% - 55px); left: calc(50vw - 99px); width: 58px; height: 58px; border-radius: 50%;
   background: radial-gradient(circle, rgba(212,175,55,.22) 0%, transparent 72%);
   border: 1.5px solid rgba(212,175,55,.48); display: flex; align-items: center; justify-content: center; opacity: .75;
 }
@@ -1329,9 +1336,9 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .birrete-tassel { position: absolute; top: 12px; right: 8px; width: 3px; height: 18px; background: #ffd700; border-radius: 2px; animation: tasselSway 2s ease-in-out infinite alternate; }
 @keyframes tasselSway { from{transform:rotate(0)} to{transform:rotate(18deg)} }
 .lawyer-diploma {
-  position: absolute; bottom: -48px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; pointer-events: none;
+  position: absolute; bottom: -70px; left: 50%; transform: translateX(-50%) scale(0); opacity: 0; pointer-events: none;
   background: linear-gradient(135deg,#fff 0%,#fff7d6 100%); color: #634304;
-  font: 700 14px 'Dancing Script', cursive; padding: 6px 14px; border-radius: 12px; border: 1.5px solid #d4af37;
+  font: 700 12px 'Dancing Script', cursive; padding: 3px 5px; border-radius: 6px; border: 1.5px solid #d4af37;
   white-space: nowrap; z-index: 15; transition: transform .5s ease, opacity .3s ease;
 }
 .lawyer-diploma.show { transform: translateX(-50%) scale(1); opacity: 1; }
@@ -1340,7 +1347,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   border-radius: 10px 10px 4px 4px; border: 1.5px solid #cba874; box-shadow: 0 12px 24px #060a1260;
   display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 14px; position: relative; z-index: 6;
 }
-.lawyer-speech { position: absolute; top: 22%; left: max(16px, calc(50% - 310px)); width: 220px; max-width: calc(50% - 60px); padding: 10px 14px; z-index: 20; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
+.lawyer-speech { position: absolute; top: 22%; left: max(16px, calc(50% - 345px)); width: 220px; max-width: calc(50% - 60px); padding: 10px 14px; z-index: 20; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
 .lawyer-speech.show { opacity: 1; transform: translateY(0); }
 
 .lawyer-monkey {
@@ -1357,9 +1364,10 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .lawyer-monkey.cheering .m-arm.r { animation: cheerArmR .4s ease-in-out infinite alternate; }
 @keyframes cheerArmL { from{transform:rotate(-30deg)} to{transform:rotate(-130deg) translateY(-8px)} }
 @keyframes cheerArmR { from{transform:rotate(30deg)} to{transform:rotate(130deg) translateY(-8px)} }
-.monkey-bouquet { position: absolute; top: 18px; left: -14px; transform: scale(0) rotate(-15deg); transition: transform .5s cubic-bezier(.34,1.56,.64,1); z-index: 10; }
+.monkey-bouquet { position: absolute; top: 38px; left: -31px; transform: scale(0) rotate(-15deg); transition: transform .5s cubic-bezier(.34,1.56,.64,1); z-index: 10; }
 .monkey-bouquet.show { transform: scale(1) rotate(-15deg); }
-.lawyer-monkey-speech { position: absolute; top: -58px; right: 0; max-width: 150px; padding: 6px 10px; font-size: 11px; opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s ease; z-index: 15; }
+.lawyer-monkey .monkey-bouquet.show ~ .monkey-body .m-arm.l { animation: none; transform: rotate(60deg); }
+.lawyer-monkey-speech { position: absolute; bottom: calc(100% + 8px); right: 0; width: max-content; max-width: 160px; padding: 7px 10px; font-size: 12px; opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s ease; z-index: 15; }
 .lawyer-monkey-speech.show { opacity: 1; transform: scale(1); }
 .lawyer-monkey .m-torso { background: repeating-linear-gradient(90deg, #eef4fb 0 3px, #d8e3f0 3px 5px); }
 .lawyer-monkey .m-belly { width: 8px; height: 28px; top: 4px; border-radius: 2px; background: linear-gradient(180deg, #1c2838, #0f1620); box-shadow: none; }
@@ -1433,7 +1441,7 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 
 .papa-pilgrims-wrap {
   --cast-scale: 1.45; --pilgrim-gap: 24px;
-  position: absolute; right: 18vw; bottom: 22svh;
+  position: absolute; right: 18vw; bottom: calc(22svh - 45px);
   display: flex; align-items: flex-end; gap: var(--pilgrim-gap); z-index: 7;
   scale: var(--cast-scale); transform-origin: bottom right;
 }
@@ -1458,13 +1466,79 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 .holy-spark { position: absolute; width: 6px; height: 6px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px #ffd700; animation: holyRise 2.5s ease-out forwards; }
 @keyframes holyRise { 0%{opacity:1;transform:scale(.5)} 100%{opacity:0;transform:translateY(-90px) scale(1.6)} }
 
-.verdict-banner, .family-badge {
-  display: inline-block; padding: 7px 14px; border-radius: 6px;
-  background: #d7b78222; color: #edcea5; font: 700 11px 'Lora', serif;
-  letter-spacing: 1px; margin-bottom: 14px;
-}
 
-/* ===== 8. FINALE SCENE ===== */
+/* ===== 8. CHRISTMAS SCENE ===== */
+.scene-christmas { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #2a1420; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .5s ease, visibility .5s; }
+.scene-christmas.visible { visibility: visible; opacity: 1; pointer-events: auto; }
+.scene-christmas .chapter-hero { --floor: 34%; min-height: 0; height: 100%; overflow: hidden; background: repeating-linear-gradient(90deg, #ffffff07 0 34px, transparent 34px 68px), #5b2a36; }
+/* Room is dim until the tree is lit */
+.scene-christmas .chapter-hero::before { content: ''; position: absolute; inset: 0; z-index: 4; background: #120a24; opacity: .5; pointer-events: none; transition: opacity 1.6s ease; }
+.scene-christmas.lit .chapter-hero::before { opacity: 0; }
+.xmas-floor { position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor); border-top: 12px solid #7a4a2c; background: repeating-linear-gradient(180deg, transparent 0 38px, #2c170f55 38px 40px), linear-gradient(#6b3f28, #3c2218); }
+.xmas-garland { position: absolute; top: 0; left: 0; width: 100%; height: 90px; z-index: 5; }
+.xmas-garland circle, .xmas-lights circle { fill: #6d5a4a; transition: fill .8s ease; }
+.lit :is(.xmas-garland, .xmas-lights) circle { fill: #ffe08a; animation: xmasTwinkle 2.4s ease-in-out infinite; }
+.lit :is(.xmas-garland, .xmas-lights) circle:nth-child(3n) { fill: #ff9a8f; animation-delay: -.8s; }
+.lit :is(.xmas-garland, .xmas-lights) circle:nth-child(3n+1) { fill: #a9ecc9; animation-delay: -1.6s; }
+@keyframes xmasTwinkle { 0%,100%{opacity:1} 50%{opacity:.55} }
+.xmas-window { position: absolute; left: 9%; top: 22%; height: 25%; z-index: 2; }
+.xmas-firework { opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: center; }
+.midnight .xmas-firework { opacity: 1; transform: none; animation: xmasFirework 2.1s ease-out infinite both; }
+.midnight .xmas-firework.f2 { animation-delay: .7s; }
+.midnight .xmas-firework.f3 { animation-delay: 1.3s; }
+@keyframes xmasFirework { 0%{opacity:0;transform:scale(.1)} 25%{opacity:1} 60%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.15)} }
+.xmas-clock { position: absolute; left: calc(50% - 38px); top: 29%; width: 76px; z-index: 2; }
+.xmas-minute, .xmas-hour { transform-origin: 40px 40px; transition: transform 2.5s ease-in-out; }
+.xmas-minute { transform: rotate(-60deg); }
+.xmas-hour { transform: rotate(-5deg); }
+.midnight :is(.xmas-minute, .xmas-hour) { transform: none; }
+.xmas-sideboard { position: absolute; left: 7%; bottom: calc(var(--floor) - 5%); height: 27%; z-index: 3; }
+.xmas-steam { animation: xmasSteam 3s ease-in-out infinite; }
+@keyframes xmasSteam { 0%,100%{opacity:.2;transform:translateY(3px)} 50%{opacity:.75;transform:translateY(-3px)} }
+.xmas-tree { position: absolute; right: 9%; bottom: calc(var(--floor) - 8%); height: 58%; z-index: 3; overflow: visible; }
+.xmas-tree-glow { opacity: 0; transition: opacity 1.6s ease; }
+.lit .xmas-tree-glow { opacity: 1; }
+.xmas-star { filter: brightness(.6); transition: filter 1.2s ease; }
+.lit .xmas-star { filter: drop-shadow(0 0 12px #ffd968); }
+.xmas-header { position: absolute; top: max(66px, 9svh); left: 20px; right: 20px; z-index: 10; text-align: center; color: var(--cream); pointer-events: none; }
+.xmas-header p { font: 600 11px/1.6 'Lora', serif; letter-spacing: 2.8px; color: #f0cd86; margin-bottom: 6px; }
+.xmas-header h2 { font: 700 clamp(34px, 4.6vw, 54px)/1.1 'Dancing Script', cursive; color: #fff2d6; text-shadow: 0 2px 12px #1c0a14; }
+.xmas-rug { position: absolute; left: 50%; bottom: 17%; width: min(430px, 88vw); height: 74px; transform: translateX(-50%); z-index: 5; border-radius: 50%; background: #8f2937; border: 5px solid #e8d3a8; box-shadow: inset 0 0 0 7px #8f2937, inset 0 0 0 9px #e8d3a8aa; }
+.xmas-couple { position: absolute; left: 50%; bottom: 21.5%; z-index: 8; display: flex; align-items: flex-end; gap: 34px; translate: -50% 0; scale: 1.25; transform-origin: 50% 100%; transition: gap .9s ease; }
+.xmas-monkey, .xmas-princess { position: relative; }
+.arriving .xmas-couple { animation: huay-walk-in 3s ease-out both; }
+.arriving :is(.xmas-monkey, .xmas-princess) { animation: huay-step .35s ease-in-out infinite alternate; }
+.midnight .xmas-couple { gap: 0; }
+.midnight :is(.xmas-monkey, .xmas-princess) { animation: monkeyIdle 1.6s ease-in-out infinite; }
+.xmas-hat { position: absolute; width: 76px; z-index: 13; }
+.xmas-monkey .xmas-hat { top: -29px; left: 17px; }
+.xmas-princess .xmas-hat { top: -39px; left: 12px; }
+.xmas-gift { position: absolute; left: 88px; bottom: 34px; width: 40px; z-index: 12; opacity: 0; transition: left 1.4s ease-in-out, opacity .4s ease; }
+.giving .xmas-gift { left: 162px; opacity: 1; }
+.midnight .xmas-gift { left: 139px; }
+.giving .xmas-monkey .m-arm.r { transform: rotate(-52deg); }
+.giving .xmas-princess .princess-arm.left { transform: rotate(50deg); }
+/* Outfits from their photos: one-shoulder red dress; white polo with striped placket and tattooed arm */
+.xmas-princess .princess-crown, .xmas-monkey :is(.m-hair-tuft, .m-belly) { display: none; }
+.xmas-princess .princess-dress-top { background: linear-gradient(212deg, #fbdcc3 0 30%, transparent 30%), linear-gradient(105deg, #96202f, #c63b4a 50%, #8f1f30); }
+.xmas-princess .princess-arm::before { background: #b92f3d; }
+.xmas-princess .princess-arm.right::before { display: none; }
+.xmas-princess .princess-dress-bottom { background: linear-gradient(105deg, #96202f, #c63b4a 50%, #8f1f30); }
+.xmas-princess :is(.princess-dress-sparkle, .princess-dress-detail) { display: none; }
+.xmas-monkey .m-torso { background: linear-gradient(90deg, #a98058 0 3px, #20283a 3px 6px, #f7f3ec 6px 8px, #20283a 8px 10px) 50% 0 / 10px 20px no-repeat, linear-gradient(#fbf8f2, #e4ddd2); }
+.xmas-monkey .m-arm { background: linear-gradient(#fbf8f2 0 34%, #20283a 34% 39%, #a98058 39% 45%, #9a4f2a 45%, #8B4513); }
+.xmas-monkey .m-arm.l::after { content: ''; position: absolute; top: 20px; left: 1px; right: 1px; height: 13px; border-radius: 4px; background: repeating-linear-gradient(135deg, #2d2622 0 3px, transparent 3px 6px); opacity: .7; }
+.xmas-plush { opacity: 0; }
+.xmas-gift-box, .xmas-plush { transition: opacity .6s ease; }
+.midnight .xmas-plush { opacity: 1; }
+.midnight .xmas-gift-box { opacity: 0; }
+.xmas-monkey .m-leg { background: linear-gradient(#2b3550, #1c2438); }
+.scene-christmas .chapter-details { background: #3a1522; }
+/* No photos yet: center the letter alone */
+.chapter-photos:empty { display: none; }
+.chapter-details:has(.chapter-photos:empty) { grid-template-columns: minmax(0, 620px); justify-content: center; align-content: center; }
+
+/* ===== 9. FINALE SCENE ===== */
 .scene-finale {
   position: fixed; inset: 0; z-index: 100; overflow-y: auto;
   display: flex; align-items: center; justify-content: center; padding: 72px 16px 32px;
@@ -1498,6 +1572,12 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   .selector-photo { width: 100%; max-width: 480px; justify-self: center; }
   .selector-photo-frame img { max-height: 410px; }
 }
+@media (min-width: 769px) {
+  .stage { height: max(30%, 222px); }
+  .scene2-hills { bottom: max(29%, 216px); }
+  .tree { bottom: max(33%, 226px); }
+  .monkey-container, .princess-container { bottom: max(28%, 206px); }
+}
 @media (max-width: 1000px) {
   .selector-layout { grid-template-columns: minmax(0, 1.65fr) minmax(180px, 1fr); gap: 30px; }
   .selector-screen { padding: 24px 28px; }
@@ -1511,15 +1591,17 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   .scene2-hills { bottom: 34%; }
   .stage { height: 35%; }
   .monkey-container, .princess-container { bottom: 33%; }
-  .moon { width: 64px; height: 64px; top: 5%; right: 8%; }
+  .moon { width: 64px; height: 64px; top: 272px; right: 8%; }
+  .moon::after { left: 24px; width: 64px; height: 64px; }
   .study-desk-zone { width: 100vw; height: clamp(290px,52vh,390px); bottom: 10%; }
   .study-window { top: 16%; right: 6%; }
   .study-title { top: 64px; z-index: 6; }
   .study-desk { left: 66%; width: 58vw; height: 82px; bottom: 74px; }
-  .study-lamp { right: 1%; bottom: 108px; transform: scale(.82); }
-  .study-lamp-beam { right: calc(1% - 14px); bottom: 118px; width: 106px; height: 66px; }
+  .study-shelf { left: 6%; top: 17%; }
+  .study-lamp { right: 5%; bottom: 154px; transform: scale(.82); }
+  .study-lamp-beam { right: calc(5% - 14px); bottom: 154px; width: 106px; height: 66px; }
   .study-stack { left: 41%; bottom: 156px; transform: scale(.85); }
-  .study-mug { right: 14%; bottom: 156px; transform: scale(.85); }
+  .study-mug { right: 24%; bottom: 156px; transform: scale(.85); }
   .study-book { left: 66%; bottom: 158px; transform: translateX(-50%) scale(.86); }
   .study-chair { left: calc(66% - 54px); bottom: 68px; transform: scale(.86); transform-origin: 50% 100%; }
   .study-princess-wrap { left: 66%; bottom: 182px; transform: translateX(-50%) scale(.74); }
@@ -1527,8 +1609,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   @keyframes studyPrincessReadMobile { 0%,100%{transform:translateX(-50%) scale(.74)} 50%{transform:translateX(-50%) scale(.74) translateY(-5px)} }
   .study-monkey { left: -150px; bottom: 28px; transform: scale(1.02); }
   .study-monkey.walking { animation: studyMonkeyEnterMobile 4.4s steps(18,end) forwards; }
-  @keyframes studyMonkeyEnterMobile { 0%{left:-150px;bottom:22px;transform:scale(1.02)} 100%{left:14vw;bottom:46px;transform:scale(1.02) translateY(-2px)} }
-  .study-monkey.kissing { left: 14vw; bottom: 46px; animation: studyKissLeanMobile 1s steps(3,end) forwards; }
+  @keyframes studyMonkeyEnterMobile { 0%{left:-150px;bottom:-12px;transform:scale(1.02)} 100%{left:14vw;bottom:-12px;transform:scale(1.02) translateY(-2px)} }
+  .study-monkey.kissing { left: 14vw; bottom: -12px; animation: studyKissLeanMobile 1s steps(3,end) forwards; }
   @keyframes studyKissLeanMobile { to { transform: scale(1.02) translateX(18px) rotate(5deg); } }
   .study-kiss { left: 44vw; bottom: 252px; font-size: 2.3rem; }
 }
@@ -1541,16 +1623,25 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
   .selector-card-inner { min-height: 122px; padding: 14px; }
   .selector-photo { width: min(100%, 440px); margin: 0 auto; padding-bottom: 0; }
   .chapter-details { grid-template-columns: minmax(0, 1fr); padding: 76px 22px 36px; gap: 32px; }
+  .huay-peaks { --drop: 9%; }
   .huay-header { top: 82px; } .huay-header h2 { font-size: 34px; }
   .huay-couple { scale: .88; transform-origin: 50% 100%; bottom: 22%; }
   .at-snow .huay-couple { bottom: 26%; }
-  .lawyer-seal { left: calc(14vw + 41px); top: 28%; }
+  .tarapoto-sun { top: 27%; right: 66%; width: 60px; height: 60px; }
+  .xmas-header { top: 78px; } .xmas-header h2 { font-size: 36px; }
+  .scene-christmas .chapter-hero { --floor: 38%; }
+  .xmas-window { left: 3%; top: 23%; height: auto; width: 43%; }
+  .xmas-clock { left: 48%; top: 25%; width: 46px; }
+  .xmas-sideboard { left: 2%; height: auto; width: 52%; bottom: calc(var(--floor) - 3%); }
+  .xmas-tree { right: -3%; height: 41%; bottom: calc(var(--floor) - 5%); }
+  .xmas-couple { scale: .95; }
+  .lawyer-seal { left: calc(50vw - 29px); top: 10%; }
   .lawyer-podium-wrap { --cast-scale: .95; left: 14vw; bottom: 28px; }
-  .lawyer-speech { top: 8px; left: 12px; width: 165px; max-width: 45vw; font-size: 12px; padding: 8px 10px; }
+  .lawyer-speech { top: auto; bottom: 262px; left: 12px; width: 165px; max-width: 45vw; font-size: 12px; padding: 8px 10px; }
   .lawyer-monkey { --cast-scale: .95; --lawyer-walk: -24px; right: 6vw; bottom: 28px; }
   .papa-popemobile-wrap { --cast-scale: .82; left: 4vw; bottom: 20svh; }
-  .papa-pilgrims-wrap { --cast-scale: .78; --pilgrim-gap: 10px; right: 4vw; bottom: 20svh; }
-  .scene-womens .womens-phrase { bottom: 215px; font-size: 16px; }
+  .papa-pilgrims-wrap { --cast-scale: .78; --pilgrim-gap: 10px; right: 4vw; bottom: calc(20svh - 18px); }
+  .scene-womens .womens-phrase { bottom: 232px; font-size: 16px; }
   .womens-phrase-title { padding: 0 52px; }
   .womens-monkey-speech { right: auto; left: 0; }
   .tarapoto-title { margin-top: max(62px, 7svh); padding: 0 54px; font-size: clamp(1.32rem, 5.2vw, 1.65rem); }

@@ -58,6 +58,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const _today = new Date();
 const isValentinesDay = _today.getMonth() === 1 && _today.getDate() === 14;
 const isWomensDay = _today.getMonth() === 2 && _today.getDate() === 8;
+const isChristmas = _today.getMonth() === 11 && [24, 25].includes(_today.getDate());
 if (isValentinesDay) document.body.classList.add('is-valentines-day');
 
 const selectorDaysEl = document.getElementById('selectorDays');
@@ -100,9 +101,11 @@ if (selectorCardsEl) {
   } else if (isWomensDay) {
     subtitle.textContent = '💜 ¡Hoy es Día Internacional de la Mujer! 💜';
     subtitle.style.color = 'rgba(200,140,255,.9)';
+  } else if (isChristmas) {
+    subtitle.textContent = _today.getDate() === 24 ? '🎄 ¡Hoy es Nochebuena! 🎄' : '🎄 ¡Hoy es Navidad! 🎄';
   }
 
-  const targetId = isValentinesDay ? 'btnValentine' : isWomensDay ? 'btnWomens' : null;
+  const targetId = isValentinesDay ? 'btnValentine' : isWomensDay ? 'btnWomens' : isChristmas ? 'btnChristmas' : null;
   if (!targetId) return;
   const btn = document.getElementById(targetId);
   if (!btn) return;
@@ -176,6 +179,7 @@ const sceneTarapoto = document.getElementById('sceneTarapoto');
 const sceneHuayhuash = document.getElementById('sceneHuayhuash');
 const sceneLawyer = document.getElementById('sceneLawyer');
 const scenePapa = document.getElementById('scenePapa');
+const sceneChristmas = document.getElementById('sceneChristmas');
 const sceneFinale = document.getElementById('sceneFinale');
 const cover = document.getElementById('cover');
 const scene2 = document.getElementById('scene2');
@@ -209,6 +213,7 @@ function returnToSelectorMenu() {
   resetHuayhuashScene();
   resetLawyerScene();
   resetPapaScene();
+  resetChristmasScene();
 
   if (cover) cover.classList.add('hidden');
   if (scene2) {
@@ -217,7 +222,7 @@ function returnToSelectorMenu() {
     scene2.style.display = 'none';
   }
   if (content) content.classList.remove('visible');
-  [sceneWomens, sceneTarapoto, sceneStudy, sceneHuayhuash, sceneLawyer, scenePapa, sceneFinale].forEach((s) =>
+  [sceneWomens, sceneTarapoto, sceneStudy, sceneHuayhuash, sceneLawyer, scenePapa, sceneChristmas, sceneFinale].forEach((s) =>
     s?.classList.remove('visible'),
   );
   sceneTarapoto?.classList.remove('phase-river', 'phase-lagoon', 'phase-rain', 'together');
@@ -397,10 +402,10 @@ function deliverHeart() {
 
   const monkeyRect = monkeyContainer.getBoundingClientRect();
   const princessRect = princessContainer.getBoundingClientRect();
-  const startX = monkeyRect.left + monkeyRect.width / 2;
-  const startY = monkeyRect.top;
-  const endX = princessRect.left + princessRect.width / 2;
-  const endY = princessRect.top;
+  const startX = monkeyRect.left + monkeyRect.width / 2 - 20;
+  const startY = monkeyRect.top - 50;
+  const endX = princessRect.left + princessRect.width / 2 - 20;
+  const endY = princessRect.top - 62;
 
   monkeySpeech.classList.add('show');
   valentineTL.after(() => monkeySpeech.classList.remove('show'), 2100);
@@ -1220,23 +1225,67 @@ function startPapaScene() {
 }
 document.getElementById('papaMemoriesBtn').addEventListener('click', showPapaMemories);
 
+/* ===== 8. CHRISTMAS SCENE ===== */
+const xmasTL = createTimeline();
+const xmasCaption = document.getElementById('xmasCaption');
+// Bulbs hang along the garland, which dips once every 240 units
+document.getElementById('xmasBulbs').innerHTML = Array.from({ length: 48 }, (_, i) => {
+  const cx = i * 30 + 15;
+  return `<circle cx="${cx}" cy="${(18 + 36 * Math.abs(Math.sin((cx / 240) * Math.PI))).toFixed(1)}" r="6"/>`;
+}).join('');
+
+function resetChristmasScene() {
+  xmasTL.clear();
+  sceneChristmas.classList.remove('arriving', 'lit', 'giving', 'midnight');
+  setChapterMemories(sceneChristmas, false, setReadingAudio);
+  galleries.christmas?.reset();
+  xmasCaption.textContent = 'Ya casi es medianoche, mi pispachita.';
+}
+
+function showChristmasMemories() {
+  xmasTL.clear();
+  setChapterMemories(sceneChristmas, true, setReadingAudio);
+}
+
+function startChristmasScene() {
+  resetChristmasScene();
+  sceneChristmas.classList.add('visible', 'arriving');
+  xmasTL.after(() => sceneChristmas.classList.remove('arriving'), 3000);
+  xmasTL.after(() => {
+    sceneChristmas.classList.add('lit');
+    xmasCaption.textContent = 'Prendamos juntos el arbolito.';
+  }, 3800);
+  xmasTL.after(() => {
+    sceneChristmas.classList.add('giving');
+    xmasCaption.textContent = 'Este regalito es para ti, mi amor.';
+  }, 8000);
+  xmasTL.after(() => {
+    sceneChristmas.classList.add('midnight');
+    xmasCaption.textContent = '¡Feliz Navidad! Otro monito para ti. ♡';
+  }, 12500);
+  xmasTL.after(showChristmasMemories, 21000);
+}
+document.getElementById('xmasMemoriesBtn').addEventListener('click', showChristmasMemories);
+
 /* ===== 8. FINALE ===== */
 function showFinale() {
   document.getElementById('finaleDays').textContent = calcDays();
-  const next = nextSpecialDate(new Date());
+  // En Navidad se llega aquí desde su propia escena: anunciar la fecha que sigue.
+  const next = nextSpecialDate(isChristmas ? new Date(_today.getFullYear(), 11, 26) : new Date());
+  if (isChristmas) next.days += 26 - _today.getDate();
   const when = next.d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long' });
   document.getElementById('finaleNext').textContent =
     next.days === 0
       ? `¡Hoy es ${next.name}! 🎉`
-      : `Próximo capítulo: ${next.name}, el ${when}. Faltan ${next.days} ${next.days === 1 ? 'día' : 'días'}.`;
+      : `Próximo capítulo: ${next.name}, el ${when}. ${next.days === 1 ? 'Falta 1 día' : `Faltan ${next.days} días`}.`;
   sceneFinale.classList.add('visible');
   setReadingAudio(true);
   document.getElementById('finaleBackBtn').focus({ preventScroll: true });
 }
 
-document.getElementById('papaFinaleBtn').addEventListener('click', () => {
-  resetPapaScene();
-  scenePapa.classList.remove('visible');
+document.getElementById('xmasFinaleBtn').addEventListener('click', () => {
+  resetChristmasScene();
+  sceneChristmas.classList.remove('visible');
   showFinale();
 });
 
@@ -1257,6 +1306,7 @@ const STARTERS = {
   huayhuash: startHuayhuashScene,
   lawyer: startLawyerScene,
   papa: startPapaScene,
+  christmas: startChristmasScene,
   finale: showFinale,
 };
 

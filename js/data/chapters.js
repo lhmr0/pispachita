@@ -12,6 +12,7 @@
     const dates = [];
     for (const yr of [today.getFullYear(), today.getFullYear() + 1]) {
       dates.push({ d: new Date(yr, 10, 23), name: `nuestro ${yr - 2024}.º aniversario` });
+      dates.push({ d: new Date(yr, 11, 25), name: 'Navidad' });
       dates.push({ d: new Date(yr, 1, 14), name: 'San Valentín' });
       dates.push({ d: new Date(yr, 2, 8), name: 'el Día de la Mujer' });
     }
@@ -78,6 +79,14 @@
       date: 'Misa en Pampas de Pimentel',
     },
     {
+      id: 'christmas',
+      buttonId: 'btnChristmas',
+      cardClass: 'card-christmas',
+      emoji: '🎄',
+      titleHtml: 'Feliz<br>Navidad',
+      date: 'Nuestra Nochebuena',
+    },
+    {
       id: 'finale',
       buttonId: 'btnFinale',
       cardClass: 'card-finale',
@@ -88,6 +97,64 @@
   ];
 
   const MEMORIES = {
+    christmas: [
+      {
+        src: 'assets/photos/navidad/ninez.webp',
+        alt: 'De niña, sentada en la cama con un conjunto rojo.',
+        width: 802,
+        height: 1200,
+        caption: 'Mi pispachita, desde chiquita ♡',
+      },
+      {
+        src: 'assets/photos/navidad/abrazo.webp',
+        alt: 'Abrazados y sonriendo, ella con un vestido rojo.',
+        width: 900,
+        height: 1200,
+        caption: 'Mi lugar favorito: tus abrazos ♡',
+      },
+      {
+        src: 'assets/photos/menu-juntos.webp',
+        alt: 'Dándonos un beso en un sofá, frente a una pared azul.',
+        width: 900,
+        height: 1200,
+        caption: 'Un beso y se me olvida todo ♡',
+      },
+      {
+        src: 'assets/photos/abogada-titulo.webp',
+        alt: 'Un beso con el título de abogada y un ramo de flores en la mano.',
+        width: 900,
+        height: 1200,
+        caption: 'El día de tu título ♡',
+      },
+      {
+        src: 'assets/photos/navidad/cumpleanos.webp',
+        alt: 'Juntos detrás de una mesa de cumpleaños con torta, globos rojos y flores.',
+        width: 900,
+        height: 1200,
+        caption: 'Celebrando juntos ♡',
+      },
+      {
+        src: 'assets/photos/navidad/hospital.webp',
+        alt: 'Descansando en el hospital, con gorro azul y oxígeno.',
+        width: 675,
+        height: 1200,
+        caption: 'También en los días difíciles ♡',
+      },
+      {
+        src: 'assets/photos/navidad/descanso.webp',
+        alt: 'Ella sacando la lengua a la cámara y él dormido a su lado.',
+        width: 900,
+        height: 1200,
+        caption: 'Tú con tus muecas, yo dormido ♡',
+      },
+      {
+        src: 'assets/photos/navidad/peluche.webp',
+        alt: 'Abrazando un peluche de monito.',
+        width: 1200,
+        height: 675,
+        caption: 'Y tu otro monito ♡',
+      },
+    ],
     tarapoto: [
       {
         src: 'assets/photos/tarapoto/IMG-20260403-WA0462.webp',
